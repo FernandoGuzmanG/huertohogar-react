@@ -1,0 +1,123 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+
+:root {
+  --clr-fondo: #F7F7F7;
+  --clr-verde: #2E8B57;
+  --clr-mostaza: #FFD700;
+  --clr-marron: #8B4513;
+  --clr-texto-principal: #333333;
+  --clr-texto-secundario: #666666;
+  --fnt-principal: "Montserrat", sans-serif;
+  --fnt-secundaria: "Playfair Display", serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  text-decoration: none;
+}
+
+body {
+  font-family: var(--fnt-principal);
+  color: var(--clr-texto-principal);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+#root {
+  flex-grow: 1;
+  padding: 0;
+  text-align: center;
+  width: 100%;
+  margin: 0 auto;
+}
+
+
+
+.footer {
+  background-color: var(--clr-marron);
+  color: white;
+  padding-top: 3rem;
+  padding-bottom: 0.5rem;
+  font-size: 1.1rem;
+  width: 100%;
+
+}
+
+.footer-title {
+  color: var(--clr-mostaza) !important;
+  font-size: 1.5rem;
+  font-weight: 500;
+  margin-bottom: 1rem;
+}
+
+.footer a {
+  color: var(--clr-mostaza) !important;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer a:hover {
+  color: white !important;
+}
+
+
+.bg-verde {
+  background-color: var(--clr-verde) !important;
+}
+
+/* NAVBAR BOOTSTRAP PERSONALIZADO */
+.navbar {
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  padding: 1rem 2rem;
+}
+
+.navbar-brand {
+  font-family: var(--fnt-secundaria) !important;
+  font-size: 1.8rem !important;
+  font-weight: 700 !important;
+}
+
+.navbar-nav .nav-link {
+  color: white !important;
+  font-weight: 500;
+  transition: color 0.3s ease;
+  margin-right: 1rem;
+}
+
+.navbar-nav .nav-link:hover {
+  color: var(--clr-mostaza) !important;
+}
+
+.btn-warning {
+  background-color: var(--clr-mostaza) !important;
+  border-color: var(--clr-mostaza) !important;
+  color: #000 !important;
+  font-weight: bold !important;
+  transition: background-color 0.3s ease;
+}
+
+.btn-warning:hover {
+  background-color: #FFC107 !important;
+  border-color: #FFC107 !important;
+  color: #000 !important;
+}
+
+/* Estilos para el navbar colapsado en móviles */
+@media (max-width: 991.98px) {
+  .navbar-nav {
+    text-align: center;
+    margin-top: 1rem;
+  }
+
+  .navbar-nav .nav-item {
+    margin-bottom: 0.5rem;
+  }
+
+  .btn-warning {
+    margin-bottom: 0.5rem;
+    width: 100%;
+  }
+}
