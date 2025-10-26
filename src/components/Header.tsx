@@ -4,10 +4,11 @@ import type { User } from '../App'; // Importar el tipo User de App.tsx
 
 interface HeaderProps {
     user: User | null;
+    cartCount: number;
     onLogout: () => void;
 }
 
-const Header: React.FC<HeaderProps> = ({ user, onLogout }) => {
+const Header: React.FC<HeaderProps> = ({ user, cartCount, onLogout }) => {
 
     return (
         <header>
@@ -40,7 +41,7 @@ const Header: React.FC<HeaderProps> = ({ user, onLogout }) => {
                                 <Link className="nav-link" to="/">Inicio</Link>
                             </li>
                             <li className="nav-item">
-                                <a className="nav-link" href="/#">Productos</a>
+                                <Link className="nav-link" to="/productos">Productos</Link>
                             </li>
                             <li className="nav-item">
                                 <Link className="nav-link" to="/nosotros">Nosotros</Link>
@@ -54,7 +55,7 @@ const Header: React.FC<HeaderProps> = ({ user, onLogout }) => {
 
                             <li className="nav-item order-lg-last">
                                 <Link className="nav-link" to="/cart">
-                                    🛒 Carrito (<span id="contador-carrito">{0}</span>)
+                                    🛒 Carrito (<span id="contador-carrito">{cartCount}</span>)
                                 </Link>
                             </li>
 
