@@ -1,32 +1,25 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
+import type { User } from '../App'; // Importar el tipo User de App.tsx
 
-interface UserState {
-    isLoggedIn: boolean;
-    name: string;
+interface HeaderProps {
+    user: User | null;
+    onLogout: () => void;
 }
 
-
-function Header() { 
-    const simulatedUser: UserState = {
-        isLoggedIn: false, 
-        name: "Juan Pérez"
-    };
-    const simulatedCartCount: number = 0;
-
-    const handleLogout = () => {
-        console.log("Cerrar sesión");
-    };
+const Header: React.FC<HeaderProps> = ({ user, onLogout }) => {
 
     return (
         <header>
-            <nav className="navbar navbar-expand-lg navbar-dark fixed-top bg-verde">
+            <nav className="navbar navbar-expand-lg navbar-dark fixed-top" style={{ backgroundColor: '#2E8B57' }}>
                 <div className="container-fluid">
-                    <a 
-                        className="navbar-brand" 
-                        href="/#" 
+                    <Link
+                        className="navbar-brand"
+                        to="/"
+                        style={{ fontFamily: "'Playfair Display', serif", fontSize: '1.8rem', fontWeight: 700 }}
                     >
                         HuertoHogar
-                    </a>
+                    </Link>
 
                     <button
                         className="navbar-toggler"
@@ -41,72 +34,76 @@ function Header() {
                     </button>
 
                     <div className="collapse navbar-collapse" id="navbarNav">
-                        
+
                         <ul className="navbar-nav me-auto">
                             <li className="nav-item">
-                                <a className="nav-link" href="/#">Inicio</a>
+                                <Link className="nav-link" to="/">Inicio</Link>
                             </li>
                             <li className="nav-item">
-                                <a className="nav-link" href="/#productos">Productos</a>
+                                <a className="nav-link" href="/#">Productos</a>
                             </li>
                             <li className="nav-item">
-                                <a className="nav-link" href="/#nosotros">Nosotros</a>
+                                <Link className="nav-link" to="/nosotros">Nosotros</Link>
                             </li>
                             <li className="nav-item">
-                                <a className="nav-link" href="/#contacto">Contacto</a>
+                                <Link className="nav-link" to="/contacto">Contacto</Link>
                             </li>
                         </ul>
 
                         <ul className="navbar-nav">
 
                             <li className="nav-item order-lg-last">
-                                {/* Carrito */}
-                                <a className="nav-link" href="/#cart"> 
-                                    🛒 Carrito (<span id="contador-carrito">{simulatedCartCount}</span>)
-                                </a>
+                                <Link className="nav-link" to="/cart">
+                                    🛒 Carrito (<span id="contador-carrito">{0}</span>)
+                                </Link>
                             </li>
 
-                            {simulatedUser.isLoggedIn ? (
+                            {user && user.isLoggedIn ? (
                                 <>
                                     <li className="nav-item">
                                         <span className="nav-link" style={{ color: 'white', cursor: 'default' }}>
-                                            Hola, **{simulatedUser.name}**!
+                                            Hola, **{user.name}**!
                                         </span>
                                     </li>
                                     <li className="nav-item">
-                                        <a
+                                        <Link
                                             className="btn btn-warning me-2"
-                                            href="/#profile" 
+                                            to="/profile"
+                                            style={{ backgroundColor: '#FFD700', color: '#000', fontWeight: 'bold' }}
                                         >
                                             Editar Perfil
-                                        </a>
+                                        </Link>
                                     </li>
                                     <li className="nav-item">
                                         <button
-                                            className="btn btn-warning"
-                                            onClick={handleLogout}
+                                            className="btn btn-warning me-2"
+                                            style={{ backgroundColor: '#FFD700', color: '#000', fontWeight: 'bold' }}
+                                            onClick={onLogout}
                                         >
                                             Cerrar Sesión
                                         </button>
                                     </li>
                                 </>
                             ) : (
+                                // USUARIO NO LOGGEADO
                                 <>
                                     <li className="nav-item">
-                                        <a
+                                        <Link
                                             className="btn btn-warning me-2"
-                                            href="/#login"
+                                            to="/login"
+                                            style={{ backgroundColor: '#FFD700', color: '#000', fontWeight: 'bold' }}
                                         >
                                             Iniciar Sesión
-                                        </a>
+                                        </Link>
                                     </li>
                                     <li className="nav-item">
-                                        <a
-                                            className="btn btn-warning"
-                                            href="/#register"
+                                        <Link
+                                            className="btn btn-warning me-2"
+                                            to="/register"
+                                            style={{ backgroundColor: '#FFD700', color: '#000', fontWeight: 'bold' }}
                                         >
                                             Registrarse
-                                        </a>
+                                        </Link>
                                     </li>
                                 </>
                             )}
