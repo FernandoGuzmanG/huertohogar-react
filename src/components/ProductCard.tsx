@@ -1,12 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import type { Product } from '../App';
- // Importar el tipo Product de App.tsx
 
 interface ProductCardProps {
     producto: Product;
     index: number;
-    onAddToCart: (product: Product) => void; // Acepta solo el producto, ya que la cantidad es 1 por defecto en App.tsx
+    onAddToCart: (product: Product) => void;
 }
 
 const ProductCard: React.FC<ProductCardProps> = ({ producto, index, onAddToCart }) => {
@@ -15,7 +14,6 @@ const ProductCard: React.FC<ProductCardProps> = ({ producto, index, onAddToCart 
         onAddToCart(producto);
     };
 
-    // Asegurarse de que producto.precio es un número antes de llamar a toLocaleString
     const formattedPrice = typeof producto.precio === 'number' ? producto.precio.toLocaleString('es-CL') : 'N/A';
 
     const animationStyle: React.CSSProperties = {
