@@ -68,7 +68,7 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
 
     return (
         <section id="login" className="container my-5" style={{ maxWidth: '500px', paddingTop: '100px' }}>
-            <div style={{ border: '1px solid #ccc', borderRadius: '8px', padding: '80px', boxShadow: '0 2px 8px rgba(0,0,0,0.1)' }}>
+            <div style={{ border: '1px solid #ccc', borderRadius: '8px', padding: '80px', boxShadow: '0 2px 8px rgba(0,0,0,0.1)', margin: '54px 0px' }}>
                 <h2>Iniciar Sesión</h2>
                 <form onSubmit={handleSubmit} >
 

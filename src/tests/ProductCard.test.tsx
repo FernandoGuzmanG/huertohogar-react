@@ -7,7 +7,6 @@ vi.mock('react-router-dom', () => ({
   Link: vi.fn(({ to, children }) => <a href={to}>{children}</a>),
 }));
 
-// --- Datos de Prueba ---
 const mockProduct: Product = {
     id: 'FR001',
     nombre: 'Manzanas Fuji',
@@ -37,7 +36,6 @@ describe('ProductCard Component', () => {
         );
     };
 
-    // --- TEST 1: Renderizado básico de la información ---
     it('debe renderizar el nombre, la categoría y la descripción del producto', () => {
         setup();
 
@@ -53,7 +51,6 @@ describe('ProductCard Component', () => {
     });
 
 
-    // --- TEST 2: Manejo de onAddToCart al hacer click en el botón ---
     it('debe llamar a onAddToCart con el producto correcto al hacer click', () => {
         setup();
 
@@ -66,7 +63,6 @@ describe('ProductCard Component', () => {
         expect(mockOnAddToCart).toHaveBeenCalledWith(mockProduct);
     });
 
-    // --- TEST 3: Renderizado del enlace de Ver Detalles ---
     it('debe contener un enlace de "Ver Detalles" que apunte a la URL correcta', () => {
         setup();
 
